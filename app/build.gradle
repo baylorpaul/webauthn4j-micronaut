@@ -8,6 +8,8 @@ plugins {
 version = "0.1"
 group = "io.github.baylorpaul.webauthn4jmicronaut"
 
+
+
 repositories {
     mavenCentral()
 }
@@ -47,7 +49,7 @@ dependencies {
     testImplementation("org.testcontainers:testcontainers-postgresql")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testCompileOnly("org.projectlombok:lombok")
-    aotPlugins platform("io.micronaut.platform:micronaut-platform:5.2.4")
+    aotPlugins platform("io.micronaut.platform:micronaut-platform:5.2.11")
     aotPlugins("io.micronaut.security:micronaut-security-aot")
 
     implementation(project(":library"))
@@ -56,13 +58,17 @@ dependencies {
 }
 
 
+
 application {
     mainClass = "io.github.baylorpaul.webauthn4jmicronaut.Application"
 }
+
 java {
     sourceCompatibility = JavaVersion.toVersion("25")
     targetCompatibility = JavaVersion.toVersion("25")
 }
+
+
 
 
 graalvmNative.toolchainDetection = false
@@ -73,6 +79,8 @@ graalvmNative {
         }
     }
 }
+
+
 
 
 micronaut {
@@ -98,9 +106,11 @@ micronaut {
         // replaceLogbackXml = true
         configurationProperties.put("micronaut.security.jwks.enabled","false")
     }
+
 }
 
 tasks.named("dockerfile") {
+
     baseImage = "eclipse-temurin:25-jre"
 }
 
